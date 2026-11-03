@@ -46,4 +46,8 @@ class AuthService {
     final res = await _api.get('/user');
     return User.fromJson(res['data'] as Map<String, dynamic>);
   }
+
+  Future<void> hasToken() async =>(await _api.getToken()) != null;
+
+  Future<void> forgetToken() async => _api.clearToken();
 }
