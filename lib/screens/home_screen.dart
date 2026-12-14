@@ -1,65 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 
-import '../providers/auth_provider.dart';
+import 'product_list_screen.dart';
+import 'profile_screen.dart';
 
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
 
 
-  Future<void> _confirmLogout(BuildContext context) async {
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Logout'),
-        content: const Text('Yakin ingin keluar dari aplikasi?'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Logout')),
-        ],
-      ),
-    );
-    if (yes == true && context.mounted) {
-      await context.read<AuthProvider>().logout();
-      // AuthGate otomatis kembali ke LoginScreen
-    }
-  }
+class _HomeScreenState extends State<HomeScreen> {
+  int _index = 0;
+
+
+  // IndexedStack menjaga state tiap tab (scroll, data) saat berpindah tab
+  final _pages = const [
+    ProductListScreen(),
+    _TransactionTabPlaceholder(),
+    ProfileScreen(),
+  ];
 
 
   @override
   Widget build(BuildContext context) {
-    final user = context.watch<AuthProvider>().user;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Beranda'),
-        actions: [
-          IconButton(
-            onPressed: () => _confirmLogout(context),
-            icon: const Icon(Icons.logout),
-            tooltip: 'Logout',
-          ),
+      body: IndexedStack(index: _index, children: _pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: const [
+          NavigationDestination(
+              icon: Icon(Icons.inventory_2_outlined),
+              selectedIcon: Icon(Icons.inventory_2),
+              label: 'Produk'),
+          NavigationDestination(
+              icon: Icon(Icons.receipt_long_outlined),
+              selectedIcon: Icon(Icons.receipt_long),
+              label: 'Transaksi'),
+          NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'Profil'),
         ],
       ),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.check_circle, color: Colors.green, size: 64),
-            const SizedBox(height: 12),
-            Text('Halo, ${user?.name ?? '-'}',
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            Text('Peran: ${user?.role ?? '-'}'),
-            const SizedBox(height: 12),
-            const Text(
-              'HomeScreen lengkap (produk / transaksi / profil)\nakan dibangun di Bab 10.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey),
-            ),
-          ],
-        ),
-      ),
+    );
+  }
+}
+
+
+class _TransactionTabPlaceholder extends StatelessWidget {
+  const _TransactionTabPlaceholder();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Transaksi')),
+      body: const Center(child: Text('Fitur transaksi dibangun di Bab 11.')),
     );
   }
 }

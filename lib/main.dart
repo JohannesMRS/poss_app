@@ -9,6 +9,7 @@ import 'services/auth_service.dart';
 import 'services/product_service.dart';
 import 'services/transaction_service.dart';
 import 'screens/auth_gate.dart';
+import 'providers/product_provider.dart';
 
 
 Future<void> main() async {
@@ -30,6 +31,9 @@ class PosApp extends StatelessWidget {
         Provider<ApiService>(create: (_) => ApiService()),
         Provider<AuthService>(create: (ctx) => AuthService(ctx.read<ApiService>())),
         Provider<ProductService>(create: (ctx) => ProductService(ctx.read<ApiService>())),
+        ChangeNotifierProvider<ProductProvider>(
+          create: (ctx)=>ProductProvider(ctx.read<ProductService>()),
+        ),
         Provider<TransactionService>(create: (ctx) => TransactionService(ctx.read<ApiService>())),
 
 

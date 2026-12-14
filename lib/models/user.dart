@@ -24,5 +24,5 @@ class User{
     'role': role
   };
 
-  bool get isAdmim => role == 'admin';
+  bool get isAdmin => role == 'admin';
 }
