@@ -12,6 +12,7 @@ import 'screens/auth_gate.dart';
 import 'providers/product_provider.dart';
 import 'providers/cart_provider.dart';
 import 'providers/transaction_provider.dart';
+import 'utils/app_theme.dart';
 
 
 Future<void> main() async {
@@ -54,7 +55,7 @@ class PosApp extends StatelessWidget {
       child: MaterialApp(
         title: 'POS Mobile',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+        theme: AppTheme.light,
         home: const AuthGate(),
       ),
     );

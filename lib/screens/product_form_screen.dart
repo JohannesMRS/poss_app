@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos_backend/widgets/max_width_box.dart';
 import 'package:provider/provider.dart';
 
 
@@ -106,77 +107,79 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(_isEdit ? 'Edit Produk' : 'Tambah Produk')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextFormField(
-                controller: _nameC,
-                decoration: const InputDecoration(labelText: 'Nama produk *', border: OutlineInputBorder()),
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'Nama wajib diisi' : null,
+      body: MaxWidthBox(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextFormField(
+                    controller: _nameC,
+                    decoration: const InputDecoration(labelText: 'Nama produk *', border: OutlineInputBorder()),
+                    validator: (v) => (v == null || v.trim().isEmpty) ? 'Nama wajib diisi' : null,
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _skuC,
+                    decoration: const InputDecoration(labelText: 'SKU (opsional)', border: OutlineInputBorder()),
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _priceC,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: const InputDecoration(labelText: 'Harga *', prefixText: 'Rp ', border: OutlineInputBorder()),
+                    validator: (v) {
+                      if (v == null || v.trim().isEmpty) return 'Harga wajib diisi';
+                      final n = num.tryParse(v);
+                      if (n == null) return 'Harga harus berupa angka';
+                      if (n < 0) return 'Harga tidak boleh negatif';
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _stockC,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'Stok *', border: OutlineInputBorder()),
+                    validator: (v) {
+                      if (v == null || v.trim().isEmpty) return 'Stok wajib diisi';
+                      final n = int.tryParse(v);
+                      if (n == null) return 'Stok harus bilangan bulat';
+                      if (n < 0) return 'Stok tidak boleh negatif';
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _categoryC,
+                    decoration: const InputDecoration(labelText: 'Kategori (opsional)', border: OutlineInputBorder()),
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _descC,
+                    maxLines: 3,
+                    decoration: const InputDecoration(labelText: 'Deskripsi (opsional)', border: OutlineInputBorder()),
+                  ),
+                  const SizedBox(height: 4),
+                  SwitchListTile(
+                    value: _isActive,
+                    onChanged: (v) => setState(() => _isActive = v),
+                    title: const Text('Produk aktif'),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: _saving ? null : _save,
+                    child: _saving
+                        ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                        : Text(_isEdit ? 'Simpan Perubahan' : 'Tambah Produk'),
+                  ),
+                ],
               ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _skuC,
-                decoration: const InputDecoration(labelText: 'SKU (opsional)', border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _priceC,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: const InputDecoration(labelText: 'Harga *', prefixText: 'Rp ', border: OutlineInputBorder()),
-                validator: (v) {
-                  if (v == null || v.trim().isEmpty) return 'Harga wajib diisi';
-                  final n = num.tryParse(v);
-                  if (n == null) return 'Harga harus berupa angka';
-                  if (n < 0) return 'Harga tidak boleh negatif';
-                  return null;
-                },
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _stockC,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Stok *', border: OutlineInputBorder()),
-                validator: (v) {
-                  if (v == null || v.trim().isEmpty) return 'Stok wajib diisi';
-                  final n = int.tryParse(v);
-                  if (n == null) return 'Stok harus bilangan bulat';
-                  if (n < 0) return 'Stok tidak boleh negatif';
-                  return null;
-                },
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _categoryC,
-                decoration: const InputDecoration(labelText: 'Kategori (opsional)', border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _descC,
-                maxLines: 3,
-                decoration: const InputDecoration(labelText: 'Deskripsi (opsional)', border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 4),
-              SwitchListTile(
-                value: _isActive,
-                onChanged: (v) => setState(() => _isActive = v),
-                title: const Text('Produk aktif'),
-                contentPadding: EdgeInsets.zero,
-              ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                child: _saving
-                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                    : Text(_isEdit ? 'Simpan Perubahan' : 'Tambah Produk'),
-              ),
-            ],
+            ),
           ),
-        ),
       ),
     );
   }

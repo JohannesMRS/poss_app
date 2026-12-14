@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos_backend/widgets/max_width_box.dart';
 import 'package:provider/provider.dart';
 
 
@@ -112,61 +113,63 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Pembayaran')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Card(
-                child: ListTile(
-                  title: const Text('Total Belanja'),
-                  trailing: Text(formatRupiah(_total),
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+      body: MaxWidthBox(
+          child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Card(
+                  child: ListTile(
+                    title: const Text('Total Belanja'),
+                    trailing: Text(formatRupiah(_total),
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _paidC,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: const InputDecoration(
-                    labelText: 'Jumlah Bayar *', prefixText: 'Rp ', border: OutlineInputBorder()),
-                validator: (v) {
-                  if (v == null || v.trim().isEmpty) return 'Jumlah bayar wajib diisi';
-                  final n = num.tryParse(v);
-                  if (n == null) return 'Harus berupa angka';
-                  if (n < _total) return 'Jumlah bayar kurang dari total';
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<String>(
-                initialValue: _method,
-                decoration: const InputDecoration(labelText: 'Metode Bayar', border: OutlineInputBorder()),
-                items: const [
-                  DropdownMenuItem(value: 'cash', child: Text('Tunai')),
-                  DropdownMenuItem(value: 'qris', child: Text('QRIS')),
-                  DropdownMenuItem(value: 'debit', child: Text('Debit')),
-                  DropdownMenuItem(value: 'transfer', child: Text('Transfer')),
-                ],
-                onChanged: (v) => setState(() => _method = v ?? 'cash'),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _customerC,
-                decoration: const InputDecoration(
-                    labelText: 'Nama Pelanggan (opsional)', border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 24),
-              FilledButton.icon(
-                onPressed: _processing ? null : _pay,
-                icon: _processing
-                    ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                    : const Icon(Icons.check),
-                label: Text(_processing ? 'Memproses...' : 'Bayar Sekarang'),
-              ),
-            ],
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _paidC,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: const InputDecoration(
+                      labelText: 'Jumlah Bayar *', prefixText: 'Rp ', border: OutlineInputBorder()),
+                  validator: (v) {
+                    if (v == null || v.trim().isEmpty) return 'Jumlah bayar wajib diisi';
+                    final n = num.tryParse(v);
+                    if (n == null) return 'Harus berupa angka';
+                    if (n < _total) return 'Jumlah bayar kurang dari total';
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 16),
+                DropdownButtonFormField<String>(
+                  initialValue: _method,
+                  decoration: const InputDecoration(labelText: 'Metode Bayar', border: OutlineInputBorder()),
+                  items: const [
+                    DropdownMenuItem(value: 'cash', child: Text('Tunai')),
+                    DropdownMenuItem(value: 'qris', child: Text('QRIS')),
+                    DropdownMenuItem(value: 'debit', child: Text('Debit')),
+                    DropdownMenuItem(value: 'transfer', child: Text('Transfer')),
+                  ],
+                  onChanged: (v) => setState(() => _method = v ?? 'cash'),
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _customerC,
+                  decoration: const InputDecoration(
+                      labelText: 'Nama Pelanggan (opsional)', border: OutlineInputBorder()),
+                ),
+                const SizedBox(height: 24),
+                FilledButton.icon(
+                  onPressed: _processing ? null : _pay,
+                  icon: _processing
+                      ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                      : const Icon(Icons.check),
+                  label: Text(_processing ? 'Memproses...' : 'Bayar Sekarang'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
