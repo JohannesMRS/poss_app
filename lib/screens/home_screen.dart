@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'product_list_screen.dart';
 import 'profile_screen.dart';
+import 'transaction_screen.dart';
 
 
 class HomeScreen extends StatefulWidget {
@@ -19,7 +20,8 @@ class _HomeScreenState extends State<HomeScreen> {
   // IndexedStack menjaga state tiap tab (scroll, data) saat berpindah tab
   final _pages = const [
     ProductListScreen(),
-    _TransactionTabPlaceholder(),
+    // _TransactionTabPlaceholder(),
+    TransactionScreen(),
     ProfileScreen(),
   ];
 
@@ -51,13 +53,13 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 
-class _TransactionTabPlaceholder extends StatelessWidget {
-  const _TransactionTabPlaceholder();
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Transaksi')),
-      body: const Center(child: Text('Fitur transaksi dibangun di Bab 11.')),
-    );
-  }
-}
+// class _TransactionTabPlaceholder extends StatelessWidget {
+//   const _TransactionTabPlaceholder();
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(title: const Text('Transaksi')),
+//       body: const Center(child: Text('Fitur transaksi dibangun di Bab 11.')),
+//     );
+//   }
+// }

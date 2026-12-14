@@ -10,6 +10,8 @@ import 'services/product_service.dart';
 import 'services/transaction_service.dart';
 import 'screens/auth_gate.dart';
 import 'providers/product_provider.dart';
+import 'providers/cart_provider.dart';
+import 'providers/transaction_provider.dart';
 
 
 Future<void> main() async {
@@ -36,6 +38,13 @@ class PosApp extends StatelessWidget {
         ),
         Provider<TransactionService>(create: (ctx) => TransactionService(ctx.read<ApiService>())),
 
+        ChangeNotifierProvider<CartProvider>(
+          create: (ctx) => CartProvider(ctx.read<TransactionService>()),
+        ),
+
+        ChangeNotifierProvider<TransactionProvider>(
+          create: (ctx) => TransactionProvider(ctx.read<TransactionService>()),
+        ),
 
         // Provider state; ..checkAuth() menjalankan auto-login begitu aplikasi start
         ChangeNotifierProvider<AuthProvider>(

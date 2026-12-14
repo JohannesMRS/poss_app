@@ -91,6 +91,16 @@ class ApiService {
     // (paket http default-nya latin1 bila charset tidak disebut di header).
     final decoded = utf8.decode(response.bodyBytes);
 
+    if(decoded.trim().isEmpty){
+      if(response.statusCode >= 200 && response.statusCode < 300){
+        return {'success': true, 'message': 'Berhasil'};
+      }
+      throw ApiException(
+        'Response server kosong.',
+        statusCode: response.statusCode,
+      );
+    }
+
     Map<String, dynamic> body;
     try {
       body = jsonDecode(decoded) as Map<String, dynamic>;

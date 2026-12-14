@@ -12,3 +12,10 @@ String formatRupiah(num value){
 
   return '${negative ? '-': ''}Rp $buffer';
 }
+
+String formatDateTime(DateTime? dt){
+  if(dt == null) return '-';
+  final l = dt.toLocal();
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${two(l.day)}/${two(l.month)}/${two(l.year)}/${two(l.hour)}/${two(l.minute)}/${two(l.second)}';
+}
